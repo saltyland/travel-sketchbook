@@ -1,13 +1,12 @@
 // Run before publishing. Only browser assets in this list belong in the offline guide.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import {publicFiles as names} from './backend/assets.js';
+import {sampleJSON,samplePath} from './backend/settlement/routes.js';
 const root=new URL('./',import.meta.url);
 const read=file=>readFileSync(new URL(file,root));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex').slice(0,24);
 const worker=read('winter-sw.js').toString().split('// end of generated index').pop().trimStart();
-import {publicFiles as names} from './backend/assets.js';
-import {sampleJSON,samplePath} from './backend/settlement/routes.js';
-import {mkdirSync} from 'node:fs';
 mkdirSync(new URL('./',new URL(samplePath,root)),{recursive:true});
 writeFileSync(new URL(samplePath,root),sampleJSON);
 const index=Object.fromEntries(names.map(file=>[file,hash(read(file))]));

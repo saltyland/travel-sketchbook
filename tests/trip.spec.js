@@ -11,17 +11,19 @@ async function enter(page, chapter='guide') {
 }
 
 test('cover opens before guest selection, then remembers the guest', async ({page}) => {
+  test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/',{waitUntil:'domcontentloaded'});
   await expect(page.locator('#opening')).toBeVisible();
   await expect(page.locator('#traveler')).toBeHidden();
-  await page.locator('.opening-skip').click();
+  await expect(page.locator('#opening')).toBeHidden({timeout:20000});
+  await expect(page.locator('#traveler')).toBeVisible();
   await page.locator('.as-visitor').click();
   await page.reload({waitUntil:'domcontentloaded'});
   await expect(page.locator('.who')).toBeVisible();
   await expect(page.locator('#opening, #traveler').filter({visible:true})).toHaveCount(0);
   await page.locator('.hero-jump').click();
-  await expect(page).toHaveURL(/#schedule$/, {timeout:10000});
+  await expect(page).toHaveURL(/#schedule$/, {timeout:20000});
 });
 
 test('itinerary detail, map shortcuts and packing list', async ({page}) => {

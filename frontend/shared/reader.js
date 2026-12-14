@@ -61,7 +61,7 @@ export const reader = (() => {
     if(heading&&!document.querySelector('.hero')){
       const message=document.createElement('p');
       message.className='sample-note';
-      message.textContent=({bookings:'サンプル予約です。便名・宿名・金額は架空です。',settlement:'デモ用のお財布です。アオの立場で支出を追加できます。',phrases:'日本語で探して、写真や言葉を押すと発音を聞けます。'})[document.body.dataset.chapter];
+      message.textContent=({bookings:'サンプル予約です。便名・宿名・金額は架空です。',settlement:'デモ用のお財布です。'+names[0]+'の立場で支出を追加できます。',phrases:'日本語で探して、写真や言葉を押すと発音を聞けます。'})[document.body.dataset.chapter];
       heading.after(message);
     }
   }

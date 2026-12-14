@@ -7,7 +7,8 @@ import { browserLedger } from './storage.js';
 import { loadSample } from './sample.js';
 
 document.querySelector('.settlement-top')?.insertAdjacentHTML('afterend','<div class="receipt-line" aria-hidden="true">臺灣紀行<span>'+'SAMPLE'+'</span></div>');
-const initial = await loadSample();
+const sample = await loadSample();
+const initial = sample ?? {version:1, people:reader.people([]), expenses:[], transfers:[]};
 const everyone = initial.people.map(person => person.id);
 const app = document.querySelector('#settlement-app');
 const totals = app.querySelector('#settlement-totals');
@@ -224,7 +225,11 @@ function renderPeople() {
 function render() {
   ledger.people=reader.people(ledger.people);
   reader.title(ledger.people);
-  if(reader.demo && !storageNote.dataset.error)storageNote.textContent='体験版の記録はこのブラウザーだけに保存されます。';
+  if (reader.demo && !storageNote.dataset.error) {
+    storageNote.textContent = sample
+      ? '体験版の記録はこのブラウザーだけに保存されます。'
+      : 'サンプルを読み込めませんでした。この端末の記録を表示しています。';
+  }
   renderTotals();
   renderPlan();
   renderExpenses();
@@ -481,6 +486,6 @@ if(reader.demo){
    if(!confirm('体験版の支出と精算を初期状態に戻しますか？'))return;
    update(()=>({...initial,people:reader.people([])}));
  });
- document.querySelector('.settlement-top').append(restore);
+ if (sample) document.querySelector('.settlement-top').append(restore);
  document.querySelector('.settlement-section:has(#import-ledger)')?.remove();
 }

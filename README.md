@@ -1,5 +1,7 @@
 # Travel Sketchbook ｜ 旅のしおり
 
+[![CI](https://github.com/saltyland/travel-sketchbook/actions/workflows/ci.yml/badge.svg)](https://github.com/saltyland/travel-sketchbook/actions/workflows/ci.yml) · [設計図と API](docs/architecture.md)
+
 **Codex の質問に答えて、自分の旅行に合わせたしおりを作れます。**
 サンプルは台北・淡水・北投をめぐる架空の2泊3日。表紙をめくると、旅程、予約、精算、指さし帳、出発準備をスマホで開けます。
 
@@ -36,10 +38,10 @@
 
 ## デモを動かす
 
-Python 3 でリポジトリのフォルダーから起動します。デモを見るだけならビルドは不要です。
+Node.js 22 以降で、リポジトリのフォルダーから起動します。デモの起動に外部パッケージは不要です。
 
 ```sh
-python -m http.server 8080 --bind 127.0.0.1
+npm start
 ```
 
 [ブラウザーで開く](http://127.0.0.1:8080/) → 「ゲストとして体験する」 → 「旅程を開く」
@@ -57,6 +59,20 @@ node prepare.mjs
 ```
 
 公開前に、実名、予約番号、個人の旅程が画像やファイルに含まれていないか確認してください。公開サイトでは配信したファイルを誰でも読めます。
+
+## 開発とテスト
+
+旅程、持ち物、予約、指さし帳、精算は機能ごとに分けています。精算の計算はブラウザーと Node.js の API で共通です。静的配信では生成済みのサンプルを使えます。[設計図と変更箇所](docs/architecture.md) を参照してください。
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm run check
+npm test
+npm run e2e
+```
+
+GitHub Actions では push とプルリクエストごとに、生成ファイル、精算ロジック、API、モジュール間の依存関係を確認します。Chromium と WebKit でスマホの画面幅を再現し、オフライン保存や一部精算もテストします。
 
 ## 素材とクレジット
 

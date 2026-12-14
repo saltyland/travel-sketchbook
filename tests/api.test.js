@@ -2,6 +2,7 @@ import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
+import {loadSample} from '../frontend/settlement/sample.js';
 import {createApp} from '../backend/server.js';
 import {samplePath} from '../backend/settlement/routes.js';
 import {sample} from '../backend/settlement/sample.js';
@@ -45,4 +46,17 @@ test('only browser assets are served',async()=>{
   for(const path of ['README.md','backend/server.js','tests/api.test.js','package.json']){
     assert.equal((await fetch(base+path)).status,404);
   }
+});
+
+test('sample loader accepts the API and handles missing or invalid demo files',async()=>{
+  assert.deepEqual(await loadSample(url=>fetch(new URL(url,base))),sample);
+  assert.equal(await loadSample(()=>Response.json({})),null);
+  assert.equal(await loadSample(()=>Response.error()),null);
+});
+
+test('audio supports the byte requests used by mobile players',async()=>{
+  const res=await fetch(base+'opening-paper.wav',{headers:{Range:'bytes=0-1'}});
+  assert.equal(res.status,206);
+  assert.equal((await res.arrayBuffer()).byteLength,2);
+  assert.match(res.headers.get('content-range'),/^bytes 0-1\/\d+$/);
 });

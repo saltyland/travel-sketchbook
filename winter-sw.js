@@ -1,17 +1,17 @@
-const edition="d68b66d8b0";
+const edition="031419cb1e";
 const index={
   "frontend/bookings/index.js": "daceffd3d3040d4af05517ee",
   "frontend/itinerary/index.js": "78ccbb771aa83be39350fb1f",
   "frontend/offline/shelf.js": "84295d39f74d173b28d4cbfc",
   "frontend/packing/index.js": "8cf321f41147bd2e3354d4d5",
   "frontend/phrases/index.js": "b03dbf7b32b316d054ea3943",
-  "frontend/settlement/index.js": "f79d0d084c546fd65fa9d10c",
-  "frontend/settlement/sample.js": "f8d2d2ce70abd6303e64171f",
+  "frontend/settlement/index.js": "0c3d9f2d3622eb2216ef2733",
+  "frontend/settlement/sample.js": "2197177994e94f25a9e22dcd",
   "frontend/settlement/storage.js": "5dda411e0b06fac032b12aac",
   "frontend/shared/book.js": "e2b7f9a7de398c18f13294b8",
   "frontend/shared/design.js": "f52b4375f6536d3b2b1d9657",
   "frontend/shared/intro.js": "9f8a01e0bb0cb9179f6d2bae",
-  "frontend/shared/reader.js": "2f7052f7ea76289dd81da77d",
+  "frontend/shared/reader.js": "f9cca4e03974166e42ee9d53",
   "frontend/shared/speech.js": "d8ec9aa097e1a3220ee55293",
   "domain/settlement.js": "b642ee606bb22d31bc11d098",
   "domain/trip.js": "3380b8fff4344f419858ab1a",

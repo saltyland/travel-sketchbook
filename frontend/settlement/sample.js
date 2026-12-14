@@ -1,15 +1,14 @@
-import { reader } from '../shared/reader.js';
 import { validLedger } from '../../domain/settlement.js';
 
-export async function loadSample() {
+export async function loadSample(request = fetch) {
   try {
-    const res = await fetch('./api/v1/settlement/sample.json');
-    if (res.ok) {
-      const sample = await res.json();
-      if (validLedger(sample)) return sample;
-    }
-  } catch { /* Keep the local wallet usable during connection failures. */ }
-  document.querySelector('#settlement-storage').dataset.error = 'true';
-  document.querySelector('#settlement-storage').textContent = 'サンプルを読み込めませんでした。';
-  return {version:1, people:reader.people([]), expenses:[], transfers:[]};
+    const res = await request('./api/v1/settlement/sample.json', {
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!res.ok) return null;
+    const sample = await res.json();
+    return validLedger(sample) ? sample : null;
+  } catch {
+    return null;
+  }
 }

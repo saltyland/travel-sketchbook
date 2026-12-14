@@ -1,16 +1,18 @@
 # 編集ガイド
 
+[設計図とモジュールの一覧](architecture.md) で各機能の編集箇所を確認できます。
+
 ## 変更するファイル
 
 | 場所 | 手順 |
 | --- | --- |
-| 表紙とページめくり | 各 HTML のタイトルとブランド、`leaves.js` の `titleInk` と読み上げ用の名前、`intro.js` の `story` を変更。表紙の文字数に合わせてスマホで幅を確認。見開きの絵はページ数の2倍に表紙裏と最後の1枚を足した数が必要。 |
+| 表紙とページめくり | 各 HTML のタイトルとブランド、`frontend/shared/design.js` の `titleInk` と読み上げ用の名前、`frontend/shared/intro.js` の `story` を変更。表紙の文字数に合わせてスマホで幅を確認。見開きの絵はページ数の2倍に表紙裏と最後の1枚を足した数が必要。 |
 | 旅程と準備 | `guide.html` の `.day-jump` と `article.day` を日数に合わせ、リンクと ID を対応させる。`.folio-card` と地図リンクを一緒に編集。地図は施設名と都市名を URL エンコードする。持ち物も気候に合わせ、文字版の `taiwan.html` にも反映。`index.html` は自動生成。 |
 | 絵と写真 | `poetry-art/` と `scene-art/`、`leaves.css` の日別背景と日付欄の列数を変更。画像を差し替え、日数が多ければ日付欄を横スクロールにする。 |
 | 予約 | `bookings.html` の航空券と宿を編集。鉄道やバスなら券面と時刻の表記も変更。日付をまたぐ移動は到着日を明記。 |
-| 指さし帳 | `phrases.html` と `phrase-search.js` の検索語を更新。`data-pronounce` と `data-audio`、料理写真、日本語訳を照合する。実際の料理写真を使い、出典と利用条件を記録。音声が用意できない場合は別の料理の音を使い回さない。 |
-| 精算 | 初期設定は3人、日本円と台湾ドル。人数を変える場合は `reader.js` の ID と表示名、`settlement.js` の参加者・サンプル支出、`settlement-core.js` の検証と計算、フォームを一緒に修正。通貨ごとの最小単位と端数も確認。新しい旅行ごとに保存キーを分ける。 |
-| 保存 | 追加した画像と音声は `offline-index.mjs` の一覧に登録。削除したファイルを一覧から外し、`node prepare.mjs` で再生成。 |
+| 指さし帳 | `phrases.html` と `frontend/phrases/index.js` の検索語を更新。`data-pronounce` と `data-audio`、料理写真、日本語訳を照合する。実際の料理写真を使い、出典と利用条件を記録。音声が用意できない場合は別の料理の音を使い回さない。 |
+| 精算 | 初期設定は3人、日本円と台湾ドル。人数を変える場合は `domain/trip.js` の ID と表示名、`backend/settlement/sample.js` の参加者・サンプル支出、`domain/settlement.js` の検証と計算、フォームを一緒に修正。通貨ごとの最小単位と端数も確認。新しい旅行ごとに保存キーを分ける。 |
+| 保存 | 追加した画像と音声は `backend/assets.js` の一覧に登録。削除したファイルを一覧から外し、`node prepare.mjs` で再生成。 |
 
 ## 完成前の確認
 
