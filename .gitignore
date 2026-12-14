@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env*
+node_modules/
+
+.yomiyasu/
+private/
+*.local.*
+*wallet*.json
+*settlement*.json

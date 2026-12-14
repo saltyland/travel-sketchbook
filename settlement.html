@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#184137">
+  <title>旅行代の精算｜台湾旅行のしおり</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script defer src="./reader.js?v=41"></script>
+  <link rel="stylesheet" href="./guide.css?v=40">
+  <link rel="stylesheet" href="./settlement.css?v=45"><script type="module" src="./settlement.js?v=45"></script>
+  <link rel="stylesheet" href="./leaves.css?v=42">
+  <script defer src="./leaves.js?v=42"></script>
+  <script defer src="./shelf.js?v=42"></script>
+  <script defer src="./intro.js?v=39"></script>
+</head>
+<body data-chapter="settlement">
+  <a class="skip" href="#content">本文へ移動</a>
+  <header class="masthead"><div class="wrap">
+    <a class="brand" href="./guide.html"><span class="seal" aria-hidden="true">臺<br>灣</span>臺灣紀行</a>
+    <span class="header-date">体験版</span>
+  </div></header>
+  <main class="wrap inner-page" id="content">
+    <header class="page-heading">
+      <h1>旅行代の精算</h1>
+    </header>
+    <div class="settlement" id="settlement-app">
+      <div class="wallet-tools">
+        <button type="button" id="add-expense" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V4l4 2 4-2 4 2 4-2 4 2v8M5 28l4-2 4 2 2-1M10 12h10m-10 5h5"/><circle cx="23" cy="23" r="7"/><path d="M20 23h6m-3-3v6"/></svg>
+          支出を追加
+        </button>
+        <button type="button" id="start-settlement" aria-haspopup="dialog" disabled>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V7h24v4M3 12v12h11M7 7q0 4-4 4m0 9q4 0 4 4"/><circle cx="14" cy="15.5" r="3.5"/><circle cx="23" cy="22" r="7"/><path d="m20 22 2 2 4-4"/></svg>
+          <span>精算を記録</span>
+        </button>
+      </div>
+      <div class="settlement-top">
+        <p class="sub" id="settlement-storage">記録はこのブラウザーに保存されます。</p>
+      </div>
+      <div class="settlement-totals cards" id="settlement-totals"></div>
+      <section class="settlement-section" aria-labelledby="transfer-title">
+        <div class="settlement-section-head">
+          <h2 id="transfer-title">精算する金額</h2>
+          <button class="action" type="button" id="copy-transfers" hidden>内容をコピー</button>
+        </div>
+        <div id="settlement-plan"></div>
+      </section>
+      <section class="settlement-section" aria-labelledby="expense-title">
+        <h2 id="expense-title">支出</h2>
+        <div id="expense-list"></div>
+      </section>
+      <details class="settlement-section card">
+        <summary>メンバーの名前</summary>
+        <form id="people-form">
+          <div class="settlement-people" id="people-fields"></div>
+          <button class="action primary" type="submit">名前を保存</button>
+        </form>
+      </details>
+      <details class="settlement-section card">
+        <summary>精算履歴 <span id="history-count"></span></summary>
+        <div id="transfer-history"></div>
+      </details>
+      <details class="settlement-section card">
+        <summary>データの保存・読み込み</summary>
+        <p class="sub">別の端末で使うときは、保存したファイルをその端末で読み込んでください。</p>
+        <div class="settlement-actions">
+          <button class="action" type="button" id="download-ledger">ファイルに保存</button>
+          <label class="action import-action">ファイルを読み込む<input type="file" id="import-ledger" accept=".json,application/json"></label>
+        </div>
+      </details>
+      <p id="settlement-feedback" class="status" role="status"></p>
+
+      <dialog id="expense-dialog" class="settlement-dialog" aria-labelledby="expense-dialog-title">
+        <form id="expense-form">
+          <div class="settlement-section-head">
+            <h2 id="expense-dialog-title">支出を追加</h2>
+            <button class="action" type="button" data-dismiss>閉じる</button>
+          </div>
+          <label>内訳<input name="title" maxlength="80" required></label>
+          <div class="settlement-fields">
+            <label>通貨<select name="currency"><option value="JPY">日本円</option><option value="TWD">台湾ドル</option></select></label>
+            <label>金額<input name="amount" inputmode="decimal" autocomplete="off" required></label>
+          </div>
+          <div class="settlement-fields">
+            <label>支払った人<select name="payer"></select></label>
+            <label>支払い状況<select name="status"><option value="paid">支払済み</option><option value="pending">未確認</option></select></label>
+          </div>
+          <fieldset>
+            <legend>割り勘に入る人</legend>
+            <div class="settlement-members" id="expense-members"></div>
+          </fieldset>
+          <label>日付 <small>任意</small><input type="date" name="date"></label>
+          <p class="settlement-error" id="expense-error" role="alert"></p>
+          <div class="settlement-actions">
+            <button class="action primary" type="submit">保存する</button>
+            <button class="action danger" id="remove-expense" type="button" hidden>削除する</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="payment-picker" class="settlement-dialog" aria-labelledby="picker-title">
+        <div class="settlement-section-head">
+          <h2 id="picker-title">精算を記録</h2>
+          <button class="action" type="button" data-dismiss>閉じる</button>
+        </div>
+        <p>誰から誰に支払いましたか？</p>
+        <div id="payment-options"></div>
+      </dialog>
+      <dialog id="transfer-dialog" class="settlement-dialog" aria-labelledby="record-title">
+        <form id="transfer-form">
+          <div class="settlement-section-head">
+            <h2 id="record-title">精算を記録</h2>
+            <button class="action" type="button" data-dismiss>閉じる</button>
+          </div>
+          <p id="transfer-direction"></p>
+          <label>渡した金額<input name="amount" inputmode="decimal" autocomplete="off" required></label>
+          <p class="settlement-error" id="transfer-error" role="alert"></p>
+          <button class="action primary" type="submit">記録する</button>
+        </form>
+      </dialog>
+      <noscript><p>精算を使うにはJavaScriptを有効にしてください。</p></noscript>
+    </div>
+
+  </main>
+  <nav class="book-nav" aria-label="しおりの目次"><a href="./guide.html#top">表紙</a><a href="./guide.html#schedule">旅程</a><a href="./bookings.html">予約</a><a href="./settlement.html" aria-current="page">精算</a><a href="./phrases.html">指さし帳</a><a href="./guide.html#prepare">準備</a></nav>
+  <p id="speech-status" class="status" role="status"></p>
+<dialog class="opening" id="opening" aria-label="台湾旅行のしおりの表紙">
+    <div class="opening-book" aria-hidden="true">
+      <div class="opening-page-block"></div>
+      <div class="opening-paper"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div>
+      <div class="opening-leaf" style="--leaf: 0"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 1"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 2"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 3"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 4"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 5"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-leaf" style="--leaf: 6"><div class="opening-leaf-front"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div><div class="opening-leaf-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div></div>
+      <div class="opening-cover">
+        <div class="opening-front"><span class="opening-stitches"></span><span class="opening-title">台湾のしおり</span></div>
+        <div class="opening-back"><div class="opening-montage"><span class="opening-print"></span><span class="opening-print"></span><span class="opening-print"></span></div></div>
+      </div>
+    </div>
+    <div class="opening-controls">
+      <button class="sound-switch" type="button" data-opening-sound aria-pressed="false" hidden>紙の音 オフ</button>
+      <button class="opening-skip" type="button" autofocus>しおりを見る</button>
+    </div>
+  </dialog>
+  <audio id="opening-sound" src="./opening-paper.wav?v=34" preload="metadata"></audio>
+  </body>
+</html>
