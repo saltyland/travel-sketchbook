@@ -1,0 +1,14 @@
+{
+  "name": "travel-sketchbook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node prepare.mjs && git diff --exit-code -- index.html winter-sw.js api/v1/settlement/sample.json",
+    "test": "node --test tests/settlement.test.js tests/api.test.js tests/modules.test.js",
+    "e2e": "playwright test",
+    "start": "node backend/start.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

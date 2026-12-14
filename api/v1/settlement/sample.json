@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "people": [
+    {
+      "id": "me",
+      "name": "アオ"
+    },
+    {
+      "id": "guest-1",
+      "name": "リン"
+    },
+    {
+      "id": "guest-2",
+      "name": "ソラ"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "tea",
+      "title": "お茶とおやつ",
+      "currency": "TWD",
+      "amount": 36000,
+      "date": "",
+      "status": "paid",
+      "payer": "me",
+      "members": [
+        "me",
+        "guest-1",
+        "guest-2"
+      ]
+    },
+    {
+      "id": "ride",
+      "title": "タクシー",
+      "currency": "TWD",
+      "amount": 51000,
+      "date": "",
+      "status": "paid",
+      "payer": "guest-1",
+      "members": [
+        "me",
+        "guest-1",
+        "guest-2"
+      ]
+    },
+    {
+      "id": "rooms",
+      "title": "青葉ハウス",
+      "currency": "JPY",
+      "amount": 18000,
+      "date": "",
+      "status": "paid",
+      "payer": "guest-2",
+      "members": [
+        "me",
+        "guest-1",
+        "guest-2"
+      ]
+    }
+  ],
+  "transfers": []
+}

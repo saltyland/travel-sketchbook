@@ -7,13 +7,10 @@
   <meta name="theme-color" content="#184137">
   <title>台湾のしおり｜旅のスケッチブック</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <script defer src="./reader.js?v=41"></script>
   <link rel="stylesheet" href="./guide.css?v=40">
-  <script src="./guide.js?v=34" defer></script>
+
   <link rel="stylesheet" href="./leaves.css?v=42">
-  <script defer src="./leaves.js?v=42"></script>
-  <script defer src="./shelf.js?v=42"></script>
-  <script defer src="./intro.js?v=39"></script>
+  <script type="module" src="./frontend/itinerary/index.js"></script>
 </head>
 <body data-chapter="guide" class="travel-guide" id="top">
   <a class="skip" href="#schedule">日程へ移動</a>
@@ -83,6 +80,6 @@
       <button class="opening-skip" type="button" autofocus>しおりを見る</button>
     </div>
   </dialog>
-  <audio id="opening-sound" src="./opening-paper.wav?v=34" preload="metadata"></audio>
+  <audio id="opening-sound" src="./opening-paper.wav?v=34" preload="none"></audio>
   </body>
 </html>

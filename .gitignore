@@ -8,3 +8,5 @@ private/
 *.local.*
 *wallet*.json
 *settlement*.json
+test-results/
+playwright-report/
